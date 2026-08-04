@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>S.H.I.E.L.D Marvel Archive</title>
+
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+
+    <!-- Main Styles -->
+
+    <link rel="stylesheet" href="style.css">
+
+
+</head>
+
+
+
+<body>
+
+<div id="bootScreen">
+
+    <div class="bootTitle">
+        S.H.I.E.L.D.<br>
+        MARVEL ARCHIVE
+    </div>
+
+    <div id="terminal">
+        <p id="bootText"></p>
+    </div>
+
+    <div id="loadingBar">
+        <div id="loadingFill"></div>
+    </div>
+
+</div>
+
+<!-- CRT EFFECT LAYERS -->
+
+<div id="scanlines"></div>
+
+<div id="vignette"></div>
+
+<div id="noise"></div>
+
+
+
+<!-- MAIN WEBSITE -->
+
+<div id="app">
+    <div id="achievementPopup">
+
+    <div class="popupTitle">
+        ACHIEVEMENT UNLOCKED
+    </div>
+
+    <div id="achievementText">
+        Achievement
+    </div>
+
+</div>
+
+
+    <header>
+
+        <h1>
+            S.H.I.E.L.D MARVEL ARCHIVE
+        </h1>
+
+
+        <p>
+            DOOMSDAY PREPARATION TERMINAL
+        </p>
+
+    </header>
+
+<button id="resetProgress">Reset Mission Progress</button>
+
+    <section id="statusPanel">
+
+
+        <h2>
+            MISSION STATUS
+        </h2>
+
+
+
+        <div id="progressOuter">
+
+            <div id="progressBar"></div>
+
+        </div>
+
+
+
+        <div id="percent">
+            0%
+        </div>
+
+
+
+        <div id="stats">
+
+            <p>
+                Projects Completed:
+                <span id="completedCount">0</span>
+            </p>
+
+
+            <p>
+                Watch Time Remaining:
+                <span id="timeRemaining">0h 0m</span>
+            </p>
+
+
+        </div>
+        <div id="rankPanel">
+
+    <p>
+        CURRENT CLEARANCE:
+    </p>
+
+    <h3 id="rank">
+        S.H.I.E.L.D. RECRUIT
+    </h3>
+
+    <p id="nextRank">
+        NEXT: S.H.I.E.L.D. AGENT
+    </p>
+
+</div>
+
+
+    </section>
+    <section id="doomCountdown">
+
+    <h2>
+        ⚠ NEXT THREAT DETECTED
+    </h2>
+
+    <h3>
+        AVENGERS: DOOMSDAY
+    </h3>
+
+    <div id="countdown">
+        LOADING...
+    </div>
+
+</section>
+
+
+
+    <!-- MARVEL PROJECTS LOAD HERE -->
+
+    <div id="checklist"></div>
+
+
+
+</div>
+
+<div id="sortButtons">
+
+    <button id="timelineBtn">
+        📅 Chronological Order
+    </button>
+
+    <button id="releaseBtn">
+        🎬 Release Order
+    </button>
+
+</div>
+
+
+
+<!-- SOUND EFFECTS -->
+
+
+<audio id="achievementSound" preload="auto">
+
+    <source src="sounds/achievement.mp3" type="audio/mpeg">
+
+</audio>
+
+
+
+<audio id="victorySound" preload="auto">
+
+    <source src="sounds/victory.mp3" type="audio/mpeg">
+
+</audio>
+
+
+
+
+<!-- JAVASCRIPT -->
+
+<script src="data.js"></script>
+
+<script src="script.js"></script>
+
+
+
+</body>
+
+
+</html>

@@ -1,0 +1,1943 @@
+/* ===========================================
+   MARVEL MISSION TRACKER
+   PART 2A - BASE THEME
+=========================================== */
+
+/* ---------- VARIABLES ---------- */
+
+:root{
+    --bg:#070707;
+    --panel:#111111;
+    --panel2:#181818;
+    --green:#00ff88;
+    --green-dark:#009955;
+    --green-light:#6bffb4;
+    --border:#2c2c2c;
+    --text:#d7d7d7;
+    --danger:#ff4040;
+}
+
+/* ---------- RESET ---------- */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    background:var(--bg);
+
+    color:var(--text);
+
+    font-family:"Share Tech Mono", monospace;
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+
+    position:relative;
+
+}
+
+/* ---------- BACKGROUND ---------- */
+
+body::before{
+
+    content:"";
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+    radial-gradient(circle at top,
+    rgba(0,255,130,.06),
+    transparent 55%);
+
+    pointer-events:none;
+
+}
+
+/* ---------- MAIN APP ---------- */
+
+#app{
+
+    width:min(1200px,95%);
+
+    margin:auto;
+
+    padding:40px 0 100px;
+
+    animation:fadeIn 1s ease;
+
+}
+
+.hidden{
+
+    display:none;
+
+}
+
+/* ---------- HEADER ---------- */
+
+header{
+
+    text-align:center;
+
+    margin-bottom:40px;
+
+}
+
+header h1{
+
+    font-family:"Press Start 2P", cursive;
+
+    color:var(--green);
+
+    font-size:34px;
+
+    line-height:1.4;
+
+    text-shadow:
+    0 0 8px var(--green),
+    0 0 20px var(--green);
+
+}
+
+header p{
+
+    margin-top:20px;
+
+    color:#9effbf;
+
+    letter-spacing:2px;
+
+}
+
+/* ---------- TOP CONTROLS ---------- */
+
+#topControls{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:20px;
+
+    margin-bottom:35px;
+
+    flex-wrap:wrap;
+
+}
+
+/* ---------- SEARCH ---------- */
+
+#search{
+
+    flex:1;
+
+    min-width:280px;
+
+    padding:15px;
+
+    background:#0b0b0b;
+
+    color:var(--green);
+
+    border:2px solid var(--border);
+
+    outline:none;
+
+    font-size:18px;
+
+    font-family:inherit;
+
+    transition:.3s;
+
+}
+
+#search::placeholder{
+
+    color:#4c9b6d;
+
+}
+
+#search:focus{
+
+    border-color:var(--green);
+
+    box-shadow:
+    0 0 15px rgba(0,255,120,.4);
+
+}
+
+/* ---------- BUTTONS ---------- */
+
+#sortButtons{
+
+    display:flex;
+
+    gap:15px;
+
+    flex-wrap:wrap;
+
+}
+
+button{
+
+    background:#151515;
+
+    color:var(--green);
+
+    border:2px solid var(--green-dark);
+
+    padding:14px 20px;
+
+    cursor:pointer;
+
+    font-family:inherit;
+
+    font-size:15px;
+
+    transition:.25s;
+
+}
+
+button:hover{
+
+    background:var(--green);
+
+    color:#000;
+
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 0 20px rgba(0,255,120,.45);
+
+}
+
+button:active{
+
+    transform:scale(.97);
+
+}
+
+/* ---------- STATUS PANEL ---------- */
+
+#statusPanel{
+
+    background:linear-gradient(
+        180deg,
+        #161616,
+        #101010
+    );
+
+    border:2px solid var(--border);
+
+    padding:30px;
+
+    margin-bottom:40px;
+
+    box-shadow:
+    0 0 25px rgba(0,255,100,.12);
+
+}
+
+#statusPanel h2{
+
+    color:var(--green);
+
+    margin-bottom:20px;
+
+    letter-spacing:3px;
+
+}
+
+/* ---------- PROGRESS ---------- */
+
+#progressOuter{
+
+    width:100%;
+
+    height:30px;
+
+    background:#090909;
+
+    border:2px solid #333;
+
+    overflow:hidden;
+
+    margin-bottom:20px;
+
+}
+
+#progressBar{
+
+    width:0%;
+
+    height:100%;
+
+    background:
+    repeating-linear-gradient(
+        90deg,
+        #00ff88 0px,
+        #00ff88 18px,
+        #00d96d 18px,
+        #00d96d 22px
+    );
+
+    transition:width .6s ease;
+
+    box-shadow:
+    0 0 18px #00ff88;
+
+}
+
+/* ---------- STATS ---------- */
+
+#percent{
+
+    color:var(--green);
+
+    font-size:30px;
+
+    margin-bottom:25px;
+
+}
+
+#stats{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
+
+    gap:18px;
+
+}
+
+#stats p{
+
+    background:#121212;
+
+    padding:14px;
+
+    border-left:4px solid var(--green);
+
+    transition:.25s;
+
+}
+
+#stats p:hover{
+
+    transform:translateX(5px);
+
+    background:#171717;
+
+}
+
+/* ---------- CHECKLIST ---------- */
+
+#checklist{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+/* ---------- ANIMATIONS ---------- */
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(15px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ---------- SCROLLBAR ---------- */
+
+::-webkit-scrollbar{
+
+    width:12px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#090909;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#00ff88;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#5dffb1;
+
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media(max-width:700px){
+
+    header h1{
+
+        font-size:22px;
+
+    }
+
+    #topControls{
+
+        flex-direction:column;
+
+    }
+
+    #search{
+
+        width:100%;
+
+    }
+
+    button{
+
+        width:100%;
+
+    }
+
+}
+
+/* ===========================================
+   PART 2B - PROJECT CARDS
+=========================================== */
+
+/* ---------- SAGA TITLES ---------- */
+
+.sagaTitle{
+
+    margin:60px 0 20px;
+
+    color:var(--green);
+
+    font-size:28px;
+
+    letter-spacing:3px;
+
+    text-transform:uppercase;
+
+    text-shadow:
+    0 0 12px var(--green);
+
+    border-bottom:2px solid var(--green);
+
+    padding-bottom:12px;
+
+}
+
+/* ---------- PHASE TITLES ---------- */
+
+.phaseTitle{
+
+    margin:25px 0 18px;
+
+    color:#8cffb7;
+
+    font-size:18px;
+
+    text-transform:uppercase;
+
+    letter-spacing:2px;
+
+}
+
+/* ---------- MOVIE CARD ---------- */
+
+.project{
+
+    display:grid;
+
+    grid-template-columns:130px 1fr auto;
+
+    gap:20px;
+
+    align-items:center;
+
+    background:linear-gradient(
+        180deg,
+        #171717,
+        #101010
+    );
+
+    border:2px solid #292929;
+
+    padding:18px;
+
+    border-radius:12px;
+
+    transition:.35s ease;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+/* green sweep */
+
+.project::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:-120%;
+
+    width:100%;
+    height:100%;
+
+    background:linear-gradient(
+        90deg,
+        transparent,
+        rgba(0,255,120,.12),
+        transparent
+    );
+
+    transition:.6s;
+
+}
+
+.project:hover::before{
+
+    left:120%;
+
+}
+
+.project:hover{
+
+    transform:translateY(-6px);
+
+    border-color:var(--green);
+
+    box-shadow:
+    0 0 30px rgba(0,255,120,.25);
+
+}
+
+/* ---------- POSTER ---------- */
+
+.poster{
+
+    width:140px;
+
+    height:210px;
+
+    object-fit:cover;
+
+    border-radius:4px;
+
+    border:2px solid var(--green-dark);
+
+    transition:.35s;
+
+    background:#000;
+
+}
+
+
+
+.project:hover .poster{
+
+    transform:scale(1.08);
+
+    border-color:var(--green);
+
+    box-shadow:
+    0 0 20px rgba(0,255,120,.45);
+
+}
+
+/* ---------- INFO ---------- */
+
+.info{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+}
+
+.title{
+
+    color:white;
+
+    font-size:23px;
+
+}
+
+.release{
+
+    color:#7effa7;
+
+    font-size:15px;
+
+}
+
+.runtime{
+
+    color:#8c8c8c;
+
+    font-size:15px;
+
+}
+
+.type{
+
+    display:inline-block;
+
+    width:max-content;
+
+    padding:5px 10px;
+
+    background:#09371f;
+
+    color:#77ffb4;
+
+    border-radius:30px;
+
+    font-size:12px;
+
+    border:1px solid #1eff8f;
+
+}
+
+/* ---------- CHECK AREA ---------- */
+
+.checkArea{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+.project input{
+
+    width:28px;
+
+    height:28px;
+
+    cursor:pointer;
+
+    accent-color:#00ff88;
+
+}
+
+/* ---------- COMPLETED ---------- */
+
+.completed{
+
+    background:
+    linear-gradient(
+    180deg,
+    #0f2d1b,
+    #0b1b13
+    );
+
+    border-color:#00ff88;
+
+    box-shadow:
+    0 0 22px rgba(0,255,120,.4);
+
+}
+
+.completed .title{
+
+    color:#00ff88;
+
+    text-decoration:line-through;
+
+}
+
+.completed .poster{
+
+    filter:
+    brightness(1.08)
+    saturate(1.2);
+
+}
+
+/* ---------- CHECK ANIMATION ---------- */
+
+@keyframes pulseGreen{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    40%{
+
+        transform:scale(1.03);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+.completed{
+
+    animation:pulseGreen .35s ease;
+
+}
+
+/* ---------- NEW BADGE ---------- */
+
+.badge{
+
+    position:absolute;
+
+    top:14px;
+
+    right:14px;
+
+    background:#00ff88;
+
+    color:black;
+
+    font-weight:bold;
+
+    padding:5px 10px;
+
+    border-radius:30px;
+
+    font-size:12px;
+
+    box-shadow:
+    0 0 12px rgba(0,255,120,.5);
+
+}
+
+/* ---------- CARD APPEAR ---------- */
+
+@keyframes cardEnter{
+
+    from{
+
+        opacity:0;
+
+        transform:
+        translateX(-25px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+        translateX(0);
+
+    }
+
+}
+
+.project{
+
+    animation:cardEnter .45s ease;
+
+}
+
+/* ---------- MOBILE ---------- */
+
+@media(max-width:850px){
+
+.project{
+
+grid-template-columns:90px 1fr;
+
+}
+
+.checkArea{
+
+grid-column:1 / -1;
+
+flex-direction:row;
+
+justify-content:flex-end;
+
+}
+
+.poster{
+
+width:80px;
+
+height:120px;
+
+}
+
+.title{
+
+font-size:18px;
+
+}
+
+}
+
+@media(max-width:600px){
+
+.project{
+
+display:flex;
+
+flex-direction:column;
+
+text-align:center;
+
+}
+
+.poster{
+
+width:150px;
+
+height:220px;
+
+}
+
+.info{
+
+align-items:center;
+
+}
+
+.checkArea{
+
+justify-content:center;
+
+}
+
+}
+
+/* ===========================================
+   PART 2C - CRT TERMINAL EFFECTS
+=========================================== */
+
+
+/* ===========================================
+   CRT SCANLINES
+=========================================== */
+
+#scanlines{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    z-index:999;
+
+    background:
+
+    repeating-linear-gradient(
+        0deg,
+        rgba(255,255,255,.025),
+        rgba(255,255,255,.025) 2px,
+        transparent 2px,
+        transparent 5px
+    );
+
+    opacity:.35;
+
+}
+
+
+/* ===========================================
+   SCREEN VIGNETTE
+=========================================== */
+
+#vignette{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    z-index:998;
+
+    background:
+
+    radial-gradient(
+        circle,
+        transparent 45%,
+        rgba(0,0,0,.75)
+    );
+
+}
+
+
+/* ===========================================
+   DIGITAL NOISE
+=========================================== */
+
+#noise{
+
+    position:fixed;
+
+    inset:-100%;
+
+    opacity:.03;
+
+    pointer-events:none;
+
+    z-index:997;
+
+    background-image:
+
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+
+    animation:
+
+    noiseMove .2s infinite;
+
+}
+
+
+@keyframes noiseMove{
+
+    0%{
+
+        transform:translate(0,0);
+
+    }
+
+    25%{
+
+        transform:translate(4%,3%);
+
+    }
+
+    50%{
+
+        transform:translate(-3%,4%);
+
+    }
+
+    100%{
+
+        transform:translate(0,0);
+
+    }
+
+}
+
+
+/* ===========================================
+   SCREEN FLICKER
+=========================================== */
+
+body{
+
+    animation:
+
+    screenFlicker 8s infinite;
+
+}
+
+
+@keyframes screenFlicker{
+
+
+    0%,95%,100%{
+
+        opacity:1;
+
+    }
+
+
+    96%{
+
+        opacity:.92;
+
+    }
+
+
+    97%{
+
+        opacity:.98;
+
+    }
+
+
+    98%{
+
+        opacity:.94;
+
+    }
+
+
+}
+
+
+
+/* ===========================================
+   BOOT SCREEN
+=========================================== */
+
+#bootScreen{
+
+    position:fixed;
+
+    inset:0;
+
+    background:#020202;
+
+    z-index:2000;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:var(--green);
+
+}
+
+
+.bootTitle{
+
+    font-family:
+
+    "Press Start 2P";
+
+    font-size:32px;
+
+    text-align:center;
+
+    margin-bottom:40px;
+
+    color:var(--green);
+
+    text-shadow:
+
+    0 0 10px var(--green),
+
+    0 0 30px var(--green);
+
+}
+
+
+/* ===========================================
+   TERMINAL TEXT
+=========================================== */
+
+#terminal{
+
+    width:min(700px,90%);
+
+    min-height:200px;
+
+    background:#050505;
+
+    border:
+
+    2px solid var(--green-dark);
+
+    padding:25px;
+
+    box-shadow:
+
+    0 0 25px rgba(0,255,120,.3);
+
+}
+
+
+#terminal p{
+
+    font-size:20px;
+
+    line-height:2;
+
+    color:#74ffae;
+
+}
+
+
+#terminal p::after{
+
+    content:"_";
+
+    animation:
+
+    cursorBlink .8s infinite;
+
+}
+
+
+@keyframes cursorBlink{
+
+
+    50%{
+
+        opacity:0;
+
+    }
+
+}
+
+
+
+/* ===========================================
+   LOADING BAR
+=========================================== */
+
+
+#loadingBar{
+
+    margin-top:30px;
+
+    width:min(600px,80%);
+
+    height:25px;
+
+    border:
+
+    2px solid var(--green-dark);
+
+    background:#111;
+
+}
+
+
+#loadingFill{
+
+    height:100%;
+
+    width:0%;
+
+    background:
+
+    linear-gradient(
+        90deg,
+        #009955,
+        #00ff88
+    );
+
+    box-shadow:
+
+    0 0 20px var(--green);
+
+    animation:
+
+    loading 4s forwards;
+
+}
+
+
+@keyframes loading{
+
+
+    to{
+
+        width:100%;
+
+    }
+
+}
+
+
+
+/* ===========================================
+   TERMINAL GLOW
+=========================================== */
+
+
+#app{
+
+    text-shadow:
+
+    0 0 1px rgba(0,255,120,.2);
+
+}
+
+
+
+/* ===========================================
+   FLOATING GREEN PARTICLES
+=========================================== */
+
+
+body::after{
+
+    content:"";
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    background-image:
+
+    radial-gradient(
+        circle,
+        rgba(0,255,120,.35) 1px,
+        transparent 2px
+    );
+
+    background-size:
+
+    120px 120px;
+
+    animation:
+
+    particles 20s linear infinite;
+
+    opacity:.25;
+
+}
+
+
+
+@keyframes particles{
+
+
+    from{
+
+        background-position:
+
+        0 0;
+
+    }
+
+
+    to{
+
+        background-position:
+
+        400px 800px;
+
+    }
+
+}
+
+
+
+/* ===========================================
+   TERMINAL SUCCESS FLASH
+=========================================== */
+
+
+.successFlash{
+
+    animation:
+
+    successPulse .5s;
+
+}
+
+
+
+@keyframes successPulse{
+
+
+    0%{
+
+        box-shadow:
+
+        inset 0 0 0 transparent;
+
+    }
+
+
+    50%{
+
+        box-shadow:
+
+        inset 0 0 80px var(--green);
+
+    }
+
+
+    100%{
+
+        box-shadow:
+
+        inset 0 0 0 transparent;
+
+    }
+
+}
+
+/* ===========================================
+   PART 2D - GAME EVENTS & FINAL EFFECTS
+=========================================== */
+
+
+/* ===========================================
+   SAVE COMPLETE POPUP
+=========================================== */
+
+#savePopup{
+
+    position:fixed;
+
+    bottom:35px;
+
+    right:35px;
+
+    background:#07150d;
+
+    color:var(--green);
+
+    border:
+
+    2px solid var(--green);
+
+    padding:18px 30px;
+
+    font-size:20px;
+
+    letter-spacing:2px;
+
+    box-shadow:
+
+    0 0 25px rgba(0,255,120,.6);
+
+    transform:
+
+    translateX(200%);
+
+    opacity:0;
+
+    z-index:3000;
+
+}
+
+
+#savePopup.show{
+
+    animation:
+
+    saveSlide 2.5s ease forwards;
+
+}
+
+
+@keyframes saveSlide{
+
+
+    0%{
+
+        transform:translateX(200%);
+
+        opacity:0;
+
+    }
+
+
+    15%{
+
+        transform:translateX(0);
+
+        opacity:1;
+
+    }
+
+
+    80%{
+
+        opacity:1;
+
+    }
+
+
+    100%{
+
+        transform:translateX(200%);
+
+        opacity:0;
+
+    }
+
+}
+
+
+
+/* ===========================================
+   ACHIEVEMENT POPUP
+=========================================== */
+
+
+#achievementPopup{
+
+    position:fixed;
+
+    top:50px;
+
+    right:40px;
+
+    width:350px;
+
+    background:
+
+    linear-gradient(
+    180deg,
+    #151515,
+    #050505
+    );
+
+    border:
+
+    2px solid var(--green);
+
+    padding:25px;
+
+    z-index:3000;
+
+    transform:
+
+    translateY(-200%);
+
+    box-shadow:
+
+    0 0 30px rgba(0,255,120,.5);
+
+}
+
+
+#achievementPopup.show{
+
+    animation:
+
+    achievementDrop 4s ease forwards;
+
+}
+
+
+.popupTitle{
+
+    color:var(--green);
+
+    font-size:16px;
+
+    margin-bottom:15px;
+
+}
+
+
+#achievementText{
+
+    color:white;
+
+    font-size:22px;
+
+}
+
+
+
+@keyframes achievementDrop{
+
+
+    0%{
+
+        transform:translateY(-200%);
+
+    }
+
+
+    15%{
+
+        transform:translateY(0);
+
+    }
+
+
+    80%{
+
+        transform:translateY(0);
+
+    }
+
+
+    100%{
+
+        transform:translateY(-200%);
+
+    }
+
+}
+
+
+
+/* ===========================================
+   MISSION COMPLETE SCREEN
+=========================================== */
+
+
+#missionComplete{
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+
+    radial-gradient(
+        circle,
+        #073d20,
+        #000
+    );
+
+    z-index:5000;
+
+    display:none;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    color:var(--green);
+
+}
+
+
+
+#missionComplete.active{
+
+    display:flex;
+
+    animation:
+
+    missionFade 2s ease;
+
+}
+
+
+
+#missionComplete h1{
+
+
+    font-family:
+
+    "Press Start 2P";
+
+    font-size:50px;
+
+    margin-bottom:40px;
+
+    text-shadow:
+
+    0 0 20px var(--green),
+
+    0 0 60px var(--green);
+
+    animation:
+
+    victoryPulse 1s infinite;
+
+}
+
+
+#missionComplete h2{
+
+    font-size:80px;
+
+}
+
+
+#missionComplete h3{
+
+    margin:25px;
+
+    font-size:25px;
+
+}
+
+
+#missionComplete p{
+
+    margin-top:30px;
+
+    font-size:25px;
+
+}
+
+
+
+
+@keyframes missionFade{
+
+
+    from{
+
+        opacity:0;
+
+    }
+
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+
+
+@keyframes victoryPulse{
+
+
+    50%{
+
+        transform:scale(1.05);
+
+    }
+
+}
+
+
+
+/* ===========================================
+   PIXEL CONFETTI
+=========================================== */
+
+
+#missionComplete::before{
+
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+
+    background-image:
+
+    radial-gradient(
+    circle,
+    #00ff88 3px,
+    transparent 4px
+    );
+
+
+    background-size:
+
+    80px 80px;
+
+
+    animation:
+
+    confetti 8s linear infinite;
+
+
+    opacity:.4;
+
+}
+
+
+
+@keyframes confetti{
+
+
+    from{
+
+        background-position:
+
+        0 0;
+
+    }
+
+
+    to{
+
+        background-position:
+
+        500px 800px;
+
+    }
+
+}
+
+
+
+
+/* ===========================================
+   CHECKBOX GAMING STYLE
+=========================================== */
+
+
+.project input[type="checkbox"]{
+
+
+    appearance:none;
+
+
+    width:32px;
+
+    height:32px;
+
+
+    border:
+
+    2px solid var(--green);
+
+
+    background:#050505;
+
+
+    cursor:pointer;
+
+
+    position:relative;
+
+
+}
+
+
+
+.project input[type="checkbox"]:checked{
+
+
+    background:
+
+    var(--green);
+
+
+    box-shadow:
+
+    0 0 20px var(--green);
+
+
+}
+
+
+
+.project input[type="checkbox"]:checked::after{
+
+
+    content:"✓";
+
+
+    position:absolute;
+
+
+    color:#000;
+
+
+    font-size:25px;
+
+
+    font-weight:bold;
+
+
+    left:5px;
+
+
+    top:-2px;
+
+
+}
+
+
+
+
+/* ===========================================
+   MOBILE FINAL POLISH
+=========================================== */
+
+
+@media(max-width:600px){
+
+
+    #savePopup{
+
+
+        right:10px;
+
+        bottom:15px;
+
+        font-size:14px;
+
+    }
+
+
+    #achievementPopup{
+
+
+        width:90%;
+
+        right:5%;
+
+    }
+
+
+    #missionComplete h1{
+
+
+        font-size:25px;
+
+    }
+
+
+    #missionComplete h2{
+
+
+        font-size:55px;
+
+    }
+
+
+}
+/* ================================
+   DOOMSDAY COUNTDOWN
+================================ */
+
+#doomCountdown{
+
+    background:#080808;
+
+    border:2px solid var(--green);
+
+    padding:30px;
+
+    margin-bottom:40px;
+
+    text-align:center;
+
+    box-shadow:
+    0 0 30px rgba(0,255,120,.25);
+
+}
+
+
+#doomCountdown h2{
+
+    color:#ff4040;
+
+    font-family:"Press Start 2P";
+
+    font-size:18px;
+
+    margin-bottom:20px;
+
+}
+
+
+#doomCountdown h3{
+
+    color:var(--green);
+
+    font-size:25px;
+
+    margin-bottom:25px;
+
+}
+
+
+#countdown{
+
+    color:white;
+
+    font-family:"Press Start 2P";
+
+    font-size:28px;
+
+    text-shadow:
+
+    0 0 15px var(--green);
+
+}
+/* ================================
+   S.H.I.E.L.D. RANK SYSTEM
+================================ */
+
+#rankPanel{
+
+    margin-top:25px;
+
+    background:#080808;
+
+    border:2px solid var(--green);
+
+    padding:20px;
+
+    text-align:center;
+
+    box-shadow:
+    0 0 20px rgba(0,255,120,.25);
+
+}
+
+
+#rankPanel p{
+
+    color:#8cffb7;
+
+    letter-spacing:2px;
+
+}
+
+
+#rank{
+
+    margin:15px 0;
+
+    font-family:"Press Start 2P";
+
+    color:var(--green);
+
+    text-shadow:
+    0 0 15px var(--green);
+
+}
